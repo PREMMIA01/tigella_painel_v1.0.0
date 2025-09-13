@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Organizações</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="panel-container">
+        <div class="header">
+            <h1>Gerenciar Organizações</h1>
+            <button id="close-btn">Fechar</button>
+        </div>
+
+        <!-- Abas para navegação -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('org-tab')">Organizações</button>
+            <button class="tab-btn" onclick="showTab('support-tab')">Suporte</button>
+        </div>
+
+        <!-- Conteúdo da aba Organizações -->
+        <div id="org-tab" class="tab-content active">
+            <div class="section">
+                <h2>Selecionar Organização</h2>
+                <select id="group-select-main">
+                    <option value="">Escolha uma organização</option>
+                </select>
+                <button class="load-btn" onclick="loadMembers()">Carregar Membros</button>
+            </div>
+
+            <div class="section">
+                <h2>Lista de Membros</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID (Passport)</th>
+                            <th>Nome</th>
+                            <th>Celular</th>
+                            <th>Status</th>
+                            <th>Cargo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members-body"></tbody>
+                </table>
+            </div>
+
+            <div class="section" id="add-member-section">
+                <h2>Adicionar Membro</h2>
+                <table id="add-member-table">
+                    <tr>
+                        <td><input type="number" id="member-passport" placeholder="ID (Passport)"></td>
+                        <td><select id="member-group-select"><option value="">Selecione o grupo</option></select></td>
+                        <td><select id="member-level-select"><option value="">Selecione o nível</option></select></td>
+                        <td><button onclick="addMember()">Adicionar</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Conteúdo da aba Suporte -->
+        <div id="support-tab" class="tab-content" style="display: none;">
+            <div class="section">
+                <h2>Suporte</h2>
+                <p>Este script é distribuído gratuitamente pela equipe Creative. Para obter sua licença ou suporte para este e outros scripts, junte-se ao nosso servidor no Discord.</p>
+                <p id="discord-link" style="display: none;">https://discord.gg/3hEz2b6wSD</p>
+                <button class="discord-btn" onclick="openDiscordLink()">Entrar no Discord</button>
+            </div>
+        </div>
+
+        <!-- Modal para confirmações -->
+        <div id="confirm-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center;">
+            <div style="background: #333; padding: 20px; border-radius: 10px; text-align: center; max-width: 400px;">
+                <p id="confirm-message" style="margin-bottom: 20px;"></p>
+                <button id="confirm-yes" style="background: #28a745; margin-right: 10px;">Sim</button>
+                <button id="confirm-no" style="background: #dc3545;">Não</button>
+            </div>
+        </div>
+
+        <!-- Modal para alertas -->
+        <div id="alert-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center;">
+            <div style="background: #333; padding: 20px; border-radius: 10px; text-align: center; max-width: 400px;">
+                <p id="alert-message" style="margin-bottom: 20px;"></p>
+                <button id="alert-ok" style="background: #007bff;">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(tabId).style.display = 'block';
+            document.getElementById(tabId).classList.add('active');
+            document.querySelector(`.tab-btn[onclick="showTab('${tabId}')"]`).classList.add('active');
+        }
+
+        // ✅ Agora usa a API nativa do FiveM pra abrir o link
+        function openDiscordLink() {
+            const discordUrl = 'https://discord.gg/3hEz2b6wSD';
+            tryOpenExternal(discordUrl, 'discord-link');
+        }
+    </script>
+</body>
+</html>
